@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 const GOOGLE_FORM_URL = 'https://forms.gle/YOUR_FORM_ID'
 const EMAIL = 'justrelax0509@gmail.com'
 
-const img = (name) => `/images/${name}.jpg`
+const img = (name) => `${import.meta.env.BASE_URL}images/${name}.jpg`
 
 const services = [
   {
