@@ -1,0 +1,493 @@
+import { useEffect, useState } from 'react'
+
+// ⬇️ Replace this with your real Google Form link
+const GOOGLE_FORM_URL = 'https://forms.gle/YOUR_FORM_ID'
+const EMAIL = 'justrelax0509@gmail.com'
+
+const img = (name) => `/images/${name}.jpg`
+
+const services = [
+  {
+    img: 'massage',
+    title: 'Full Body Massage',
+    duration: '60 / 90 min',
+    text: 'Warm aromatic oils and long, flowing strokes that release tension from head to toe.',
+  },
+  {
+    img: 'aroma',
+    title: 'Aromatherapy',
+    duration: '60 min',
+    text: 'Hand-picked essential oils blended to calm your mind and lift your mood.',
+  },
+  {
+    img: 'hotstone',
+    title: 'Hot Stone Therapy',
+    duration: '75 min',
+    text: 'Smooth heated basalt stones melt deep muscle knots and improve circulation.',
+  },
+  {
+    img: 'facial',
+    title: 'Signature Facial',
+    duration: '45 min',
+    text: 'Cleanse, mask and nourish for fresh, glowing skin that feels deeply cared for.',
+  },
+  {
+    img: 'headmassage',
+    title: 'Head & Shoulder Massage',
+    duration: '30 min',
+    text: 'Focused pressure on the neck, shoulders and scalp to ease everyday stress.',
+  },
+  {
+    img: 'oils',
+    title: 'Body Polish & Oils',
+    duration: '60 min',
+    text: 'Gentle exfoliation followed by nourishing oils for soft, renewed skin.',
+  },
+]
+
+const moods = [
+  {
+    key: 'stressed',
+    emoji: '😮‍💨',
+    label: 'Stressed',
+    pick: 'Aromatherapy',
+    img: 'aroma',
+    why: 'Calming essential oils and slow rhythms help quiet a busy mind.',
+  },
+  {
+    key: 'sore',
+    emoji: '💪',
+    label: 'Sore muscles',
+    pick: 'Hot Stone Therapy',
+    img: 'hotstone',
+    why: 'Deep, gentle heat loosens tight muscles better than pressure alone.',
+  },
+  {
+    key: 'tired',
+    emoji: '😴',
+    label: 'Tired',
+    pick: 'Full Body Massage',
+    img: 'massage',
+    why: 'A full-body session resets your energy and helps you sleep better.',
+  },
+  {
+    key: 'dull',
+    emoji: '✨',
+    label: 'Dull skin',
+    pick: 'Signature Facial',
+    img: 'facial',
+    why: 'Cleansing and nourishing masks bring back your natural glow.',
+  },
+  {
+    key: 'tense',
+    emoji: '🤕',
+    label: 'Neck tension',
+    pick: 'Head & Shoulder Massage',
+    img: 'headmassage',
+    why: 'Targeted work on the neck and scalp eases screen-time tension.',
+  },
+]
+
+const gallery = [
+  { img: 'stones', cls: 'tall' },
+  { img: 'towel', cls: '' },
+  { img: 'sauna', cls: 'wide' },
+  { img: 'bw-massage', cls: '' },
+  { img: 'stones2', cls: '' },
+  { img: 'diffuser', cls: '' },
+]
+
+const features = [
+  { icon: '🌿', title: 'Natural Products', text: 'Gentle oils and products that care for your skin.' },
+  { icon: '🙌', title: 'Trained Therapists', text: 'Skilled hands that understand your body.' },
+  { icon: '🕯️', title: 'Calm Ambience', text: 'Soft light, soft music, and no rush.' },
+  { icon: '🧺', title: 'Hygiene First', text: 'Fresh linens and sanitized rooms every time.' },
+]
+
+// Fixed values so petals look natural but don't change on every render
+const petals = Array.from({ length: 14 }, (_, i) => ({
+  left: (i * 37) % 100,
+  delay: (i * 1.3) % 12,
+  duration: 12 + ((i * 7) % 10),
+  size: 10 + ((i * 5) % 14),
+}))
+
+/* ---------- Hooks ---------- */
+
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal')
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible')
+            io.unobserve(e.target)
+          }
+        }),
+      { threshold: 0.15 }
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+}
+
+/* ---------- Components ---------- */
+
+function BookButton({ children = 'Book Now', className = '' }) {
+  return (
+    <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className={`btn ${className}`}>
+      {children}
+    </a>
+  )
+}
+
+function Navbar() {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const close = () => setOpen(false)
+
+  return (
+    <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
+      <div className="container nav__inner">
+        <a href="#home" className="logo" onClick={close}>
+          <span className="logo__leaf">🌿</span> Just Relax
+        </a>
+        <button
+          className={`nav__toggle ${open ? 'is-open' : ''}`}
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+        <nav className={`nav__links ${open ? 'is-open' : ''}`}>
+          <a href="#about" onClick={close}>About</a>
+          <a href="#services" onClick={close}>Services</a>
+          <a href="#ritual" onClick={close}>Find Your Ritual</a>
+          <a href="#gallery" onClick={close}>Gallery</a>
+          <a href="#contact" onClick={close}>Contact</a>
+          <BookButton className="btn--small" />
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+function Hero() {
+  return (
+    <section id="home" className="hero">
+      <div className="hero__bg" style={{ backgroundImage: `url(${img('hero')})` }} />
+      <div className="hero__overlay" />
+      <div className="petals" aria-hidden="true">
+        {petals.map((p, i) => (
+          <span
+            key={i}
+            style={{
+              left: `${p.left}%`,
+              width: p.size,
+              height: p.size,
+              animationDelay: `-${p.delay}s`,
+              animationDuration: `${p.duration}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="container hero__content">
+        <div className="hero__card glass glass--dark">
+          <p className="eyebrow">Spa & Wellness Sanctuary</p>
+          <h1>
+            Slow down.<br />
+            <em>Just Relax.</em>
+          </h1>
+          <p className="hero__text">
+            Step away from the noise. Soothing massages, warm stones and fragrant oils in a
+            peaceful space made just for you.
+          </p>
+          <div className="hero__actions">
+            <BookButton>Book an Appointment</BookButton>
+            <a href="#services" className="btn btn--glass">Explore Services</a>
+          </div>
+        </div>
+
+        <div className="hero__chips">
+          <div className="chip glass glass--dark">🕯️ Calm ambience</div>
+          <div className="chip glass glass--dark">🌿 Natural oils</div>
+          <div className="chip glass glass--dark">🙌 Expert hands</div>
+        </div>
+      </div>
+
+      <a href="#about" className="scroll-hint" aria-label="Scroll down">
+        <span />
+      </a>
+    </section>
+  )
+}
+
+function Marquee() {
+  const words = ['Massage', 'Aromatherapy', 'Hot Stones', 'Facials', 'Body Polish', 'Head Massage', 'Calm', 'Breathe']
+  const row = [...words, ...words]
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee__track">
+        {row.map((w, i) => (
+          <span key={i}>
+            {w} <i>✦</i>
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function About() {
+  return (
+    <section id="about" className="section about">
+      <div className="bg-blob bg-blob--a" />
+      <div className="bg-blob bg-blob--b" />
+      <div className="container about__grid">
+        <div className="about__visual reveal">
+          <img src={img('about')} alt="Therapist giving a back massage" className="about__img about__img--main" loading="lazy" />
+          <img src={img('diffuser')} alt="Reed diffuser, candles and towel" className="about__img about__img--small" loading="lazy" />
+          <div className="about__badge glass">
+            <strong>Pure</strong>
+            <span>calm, every visit</span>
+          </div>
+        </div>
+        <div className="reveal">
+          <p className="eyebrow">About Us</p>
+          <h2>Your escape from everyday stress</h2>
+          <p>
+            At <strong>Just Relax</strong>, we believe wellness should feel simple and
+            personal. Every treatment is designed to help you unwind, recharge and leave
+            feeling lighter than when you walked in.
+          </p>
+          <p>
+            Whether you need relief from sore muscles or just an hour of quiet, our team is
+            here to take care of you.
+          </p>
+          <div className="features">
+            {features.map((f) => (
+              <div key={f.title} className="feature glass">
+                <span className="feature__icon">{f.icon}</span>
+                <div>
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Services() {
+  return (
+    <section id="services" className="section services">
+      <div className="container">
+        <div className="section__head reveal">
+          <p className="eyebrow">Our Services</p>
+          <h2>Treatments to restore you</h2>
+          <p className="section__sub">Choose a treatment, then book it through our quick form.</p>
+        </div>
+        <div className="cards">
+          {services.map((s) => (
+            <article key={s.title} className="card reveal">
+              <img src={img(s.img)} alt={s.title} loading="lazy" />
+              <div className="card__body glass glass--dark">
+                <span className="card__time">{s.duration}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className="card__link">
+                  Book this →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function RitualFinder() {
+  const [mood, setMood] = useState(moods[0])
+  return (
+    <section id="ritual" className="section ritual">
+      <div className="ritual__bg" style={{ backgroundImage: `url(${img(mood.img)})` }} key={mood.key} />
+      <div className="container">
+        <div className="section__head reveal">
+          <p className="eyebrow">Find Your Ritual</p>
+          <h2>How are you feeling today?</h2>
+        </div>
+        <div className="moods reveal">
+          {moods.map((m) => (
+            <button
+              key={m.key}
+              className={`mood glass ${mood.key === m.key ? 'is-active' : ''}`}
+              onClick={() => setMood(m)}
+            >
+              <span>{m.emoji}</span>
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <div className="ritual__result glass" key={mood.key + '-card'}>
+          <img src={img(mood.img)} alt={mood.pick} />
+          <div>
+            <p className="eyebrow">We recommend</p>
+            <h3>{mood.pick}</h3>
+            <p>{mood.why}</p>
+            <BookButton className="btn--small">Book {mood.pick}</BookButton>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const BREATH_STEPS = [
+  { label: 'Breathe in', cls: 'in' },
+  { label: 'Hold', cls: 'hold' },
+  { label: 'Breathe out', cls: 'out' },
+]
+
+function Breathe() {
+  const [running, setRunning] = useState(false)
+  const [step, setStep] = useState(0)
+
+  useEffect(() => {
+    if (!running) return
+    setStep(0)
+    const id = setInterval(() => setStep((s) => (s + 1) % BREATH_STEPS.length), 4000)
+    return () => clearInterval(id)
+  }, [running])
+
+  const current = BREATH_STEPS[step]
+
+  return (
+    <section className="section breathe">
+      <div className="bg-blob bg-blob--c" />
+      <div className="bg-blob bg-blob--d" />
+      <div className="container breathe__grid">
+        <div className="reveal">
+          <p className="eyebrow">Take a Moment</p>
+          <h2>Relax right now, before you even arrive</h2>
+          <p className="breathe__text">
+            Try our one-minute breathing exercise. Follow the circle: breathe in for 4
+            seconds, hold for 4, and breathe out for 4.
+          </p>
+          <button className="btn" onClick={() => setRunning(!running)}>
+            {running ? 'Stop' : 'Start Breathing'}
+          </button>
+        </div>
+        <div className="breathe__circle-wrap reveal">
+          <div className={`breathe__circle glass ${running ? current.cls : ''}`}>
+            <span>{running ? current.label : 'Ready?'}</span>
+          </div>
+          <div className="breathe__ring" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Gallery() {
+  return (
+    <section id="gallery" className="section gallery">
+      <div className="container">
+        <div className="section__head reveal">
+          <p className="eyebrow">Gallery</p>
+          <h2>A glimpse of calm</h2>
+        </div>
+        <div className="gallery__grid">
+          {gallery.map((g) => (
+            <figure key={g.img} className={`gallery__item reveal ${g.cls}`}>
+              <img src={img(g.img)} alt="Spa ambience" loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="contact" style={{ backgroundImage: `url(${img('towel')})` }}>
+      <div className="contact__overlay" />
+      <div className="container">
+        <div className="contact__box glass glass--dark reveal">
+          <p className="eyebrow">Get In Touch</p>
+          <h2>Ready to unwind?</h2>
+          <p>Fill out our quick form and we'll get back to you to confirm your appointment.</p>
+          <div className="contact__actions">
+            <BookButton className="btn--light">Contact Us</BookButton>
+            <a href={`mailto:${EMAIL}`} className="contact__email">✉ {EMAIL}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container footer__inner">
+        <a href="#home" className="logo">
+          <span className="logo__leaf">🌿</span> Just Relax
+        </a>
+        <p>© {new Date().getFullYear()} Just Relax Spa. All rights reserved.</p>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </div>
+    </footer>
+  )
+}
+
+function FloatingBook() {
+  return (
+    <a
+      href={GOOGLE_FORM_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="float-book glass glass--dark"
+      aria-label="Book an appointment"
+    >
+      🌿 <span>Book</span>
+    </a>
+  )
+}
+
+export default function App() {
+  useReveal()
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <Marquee />
+        <About />
+        <Services />
+        <RitualFinder />
+        <Breathe />
+        <Gallery />
+        <Contact />
+      </main>
+      <Footer />
+      <FloatingBook />
+    </>
+  )
+}
