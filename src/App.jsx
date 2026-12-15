@@ -10,6 +10,24 @@ const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent
   "Hi Just Relax, I'd like to book an appointment."
 )}`
 
+function LeafIcon() {
+  return (
+    <svg className="logo__leaf" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z" />
+      <path d="M5 19c3-4 6-7 10-10" />
+    </svg>
+  )
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  )
+}
+
 function WhatsAppIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -62,7 +80,6 @@ const services = [
 const moods = [
   {
     key: 'stressed',
-    emoji: '😮‍💨',
     label: 'Stressed',
     pick: 'Aromatherapy',
     img: 'aroma',
@@ -70,7 +87,6 @@ const moods = [
   },
   {
     key: 'sore',
-    emoji: '💪',
     label: 'Sore muscles',
     pick: 'Hot Stone Therapy',
     img: 'hotstone',
@@ -78,7 +94,6 @@ const moods = [
   },
   {
     key: 'tired',
-    emoji: '😴',
     label: 'Tired',
     pick: 'Full Body Massage',
     img: 'massage',
@@ -86,7 +101,6 @@ const moods = [
   },
   {
     key: 'dull',
-    emoji: '✨',
     label: 'Dull skin',
     pick: 'Signature Facial',
     img: 'facial',
@@ -94,7 +108,6 @@ const moods = [
   },
   {
     key: 'tense',
-    emoji: '🤕',
     label: 'Neck tension',
     pick: 'Head & Shoulder Massage',
     img: 'headmassage',
@@ -112,10 +125,10 @@ const gallery = [
 ]
 
 const features = [
-  { icon: '🌿', title: 'Natural Products', text: 'Gentle oils and products that care for your skin.' },
-  { icon: '🙌', title: 'Trained Therapists', text: 'Skilled hands that understand your body.' },
-  { icon: '🕯️', title: 'Calm Ambience', text: 'Soft light, soft music, and no rush.' },
-  { icon: '🧺', title: 'Hygiene First', text: 'Fresh linens and sanitized rooms every time.' },
+  { title: 'Natural Products', text: 'Gentle oils and products that care for your skin.' },
+  { title: 'Trained Therapists', text: 'Skilled hands that understand your body.' },
+  { title: 'Calm Ambience', text: 'Soft light, soft music, and no rush.' },
+  { title: 'Hygiene First', text: 'Fresh linens and sanitized rooms every time.' },
 ]
 
 // Fixed values so petals look natural but don't change on every render
@@ -173,7 +186,7 @@ function Navbar() {
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="container nav__inner">
         <a href="#home" className="logo" onClick={close}>
-          <span className="logo__leaf">🌿</span> Just Relax
+          <LeafIcon /> Just Relax
         </a>
         <button
           className={`nav__toggle ${open ? 'is-open' : ''}`}
@@ -235,9 +248,9 @@ function Hero() {
         </div>
 
         <div className="hero__chips">
-          <div className="chip glass glass--dark">🕯️ Calm ambience</div>
-          <div className="chip glass glass--dark">🌿 Natural oils</div>
-          <div className="chip glass glass--dark">🙌 Expert hands</div>
+          <div className="chip glass glass--dark">Calm ambience</div>
+          <div className="chip glass glass--dark">Natural oils</div>
+          <div className="chip glass glass--dark">Expert hands</div>
         </div>
       </div>
 
@@ -291,9 +304,9 @@ function About() {
             here to take care of you.
           </p>
           <div className="features">
-            {features.map((f) => (
+            {features.map((f, i) => (
               <div key={f.title} className="feature glass">
-                <span className="feature__icon">{f.icon}</span>
+                <span className="feature__icon">0{i + 1}</span>
                 <div>
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
@@ -353,7 +366,6 @@ function RitualFinder() {
               className={`mood glass ${mood.key === m.key ? 'is-active' : ''}`}
               onClick={() => setMood(m)}
             >
-              <span>{m.emoji}</span>
               {m.label}
             </button>
           ))}
@@ -454,7 +466,7 @@ function Contact() {
                 <WhatsAppIcon /> Chat on WhatsApp
               </a>
             </div>
-            <a href={`mailto:${EMAIL}`} className="contact__email">✉ {EMAIL}</a>
+            <a href={`mailto:${EMAIL}`} className="contact__email"><MailIcon /> {EMAIL}</a>
           </div>
         </div>
       </div>
@@ -467,7 +479,7 @@ function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <a href="#home" className="logo">
-          <span className="logo__leaf">🌿</span> Just Relax
+          <LeafIcon /> Just Relax
         </a>
         <p>© {new Date().getFullYear()} Just Relax Spa. All rights reserved.</p>
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -485,7 +497,7 @@ function FloatingBook() {
       className="float-book glass glass--dark"
       aria-label="Book an appointment"
     >
-      🌿 <span>Book</span>
+      Book Now
     </a>
   )
 }

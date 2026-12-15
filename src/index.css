@@ -217,7 +217,8 @@ h2 {
 }
 
 .logo__leaf {
-  font-size: 1.2rem;
+  color: var(--gold);
+  flex-shrink: 0;
 }
 
 .nav__links {
@@ -542,7 +543,11 @@ h2 {
 }
 
 .feature__icon {
-  font-size: 1.4rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--gold);
+  padding-top: 0.1rem;
 }
 
 .feature h3 {
@@ -689,10 +694,6 @@ h2 {
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.3);
   transition: all 0.3s ease;
-}
-
-.mood span {
-  font-size: 1.2rem;
 }
 
 .mood:hover {
@@ -883,6 +884,9 @@ h2 {
 }
 
 .contact__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.95rem;
   color: rgba(255, 255, 255, 0.9);
   border-bottom: 1px solid transparent;
@@ -895,7 +899,7 @@ h2 {
 
 /* ---------- Footer ---------- */
 .footer {
-  padding: 36px 0;
+  padding: 36px 0 110px;
   background: var(--cream);
 }
 
