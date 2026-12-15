@@ -10,14 +10,9 @@ npm run dev      # local dev server
 npm run build    # production build in /dist
 ```
 
-## Set your Google Form link
+## Google Form link
 
-Open `src/App.jsx` and replace the placeholder at the top:
-
-```js
-const GOOGLE_FORM_URL = 'https://forms.gle/YOUR_FORM_ID'
-```
-
+The booking form link is set in `GOOGLE_FORM_URL` at the top of `src/App.jsx`.
 All "Book Now", "Book an Appointment", "Book this" and "Contact Us" buttons use this link.
 
 ## Photos

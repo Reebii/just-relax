@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 
-// ⬇️ Replace this with your real Google Form link
-const GOOGLE_FORM_URL = 'https://forms.gle/YOUR_FORM_ID'
+// Booking / contact form
+const GOOGLE_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSe23TeqeGEXSjXZAUMiAUJDY6wQabWDJhkX-XmpU1KfUShIGw/viewform'
 const EMAIL = 'justrelax0509@gmail.com'
 
 const img = (name) => `${import.meta.env.BASE_URL}images/${name}.jpg`
