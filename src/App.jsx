@@ -58,10 +58,10 @@ const services = [
     text: 'Smooth heated basalt stones melt deep muscle knots and improve circulation.',
   },
   {
-    img: 'facial',
-    title: 'Signature Facial',
-    duration: '45 min',
-    text: 'Cleanse, mask and nourish for fresh, glowing skin that feels deeply cared for.',
+    img: 'bw-massage',
+    title: 'Deep Tissue Massage',
+    duration: '60 / 90 min',
+    text: 'Firm, slow pressure that works into chronic tightness in the back, shoulders and legs.',
   },
   {
     img: 'headmassage',
@@ -70,10 +70,10 @@ const services = [
     text: 'Focused pressure on the neck, shoulders and scalp to ease everyday stress.',
   },
   {
-    img: 'oils',
-    title: 'Body Polish & Oils',
-    duration: '60 min',
-    text: 'Gentle exfoliation followed by nourishing oils for soft, renewed skin.',
+    img: 'towel',
+    title: 'Foot Reflexology',
+    duration: '45 min',
+    text: 'Pressure-point massage on the feet and calves to relieve tiredness and help you unwind.',
   },
 ]
 
@@ -100,11 +100,11 @@ const moods = [
     why: 'A full-body session resets your energy and helps you sleep better.',
   },
   {
-    key: 'dull',
-    label: 'Dull skin',
-    pick: 'Signature Facial',
-    img: 'facial',
-    why: 'Cleansing and nourishing masks bring back your natural glow.',
+    key: 'back',
+    label: 'Back pain',
+    pick: 'Deep Tissue Massage',
+    img: 'bw-massage',
+    why: 'Firm, focused pressure releases deep knots in the back and shoulders.',
   },
   {
     key: 'tense',
@@ -262,7 +262,7 @@ function Hero() {
 }
 
 function Marquee() {
-  const words = ['Massage', 'Aromatherapy', 'Hot Stones', 'Facials', 'Body Polish', 'Head Massage', 'Calm', 'Breathe']
+  const words = ['Massage', 'Aromatherapy', 'Hot Stones', 'Deep Tissue', 'Reflexology', 'Head Massage', 'Calm', 'Breathe']
   const row = [...words, ...words]
   return (
     <div className="marquee" aria-hidden="true">
